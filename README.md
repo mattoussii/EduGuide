@@ -2,7 +2,7 @@
 
 <img src="docs/brand.webp" alt="EduGuide logo" width="230">
 
-EduGuide is a study assistant prototype with conversations organized by subject and an integrated document library. The interface shows chat, document upload, and in-app previews. Its planned retrieval-augmented generation pipeline uses course documents as context for a locally hosted model.
+EduGuide is a study assistant prototype with conversations organized by subject and an integrated document library. The interface shows chat, document upload, and in-app previews. The source retrieves relevant course-document chunks with sentence-transformer embeddings and uses Ollama to generate answers.
 
 ## Prototype screens
 
@@ -20,8 +20,36 @@ Select an image to open the full screenshot.
 
 [![EduGuide system architecture](docs/architecture.webp)](docs/architecture.webp)
 
-The design uses React and Vite for the interface, FastAPI for the API, and SQLite for application data. The planned PDF pipeline extracts text, builds embeddings, retrieves passages for a question, and passes that context to Qwen3:8B through Ollama.
+The design uses React and Vite for the interface, FastAPI for the API, and SQLite for application data. The backend extracts text from PDF, DOCX and PPTX files, stores chunks and embeddings in SQLite, ranks chunks using cosine similarity, and sends the retrieved context to Qwen3:8B through Ollama.
 
-This repository contains the prototype documentation and screenshots.
+## Run locally
+
+Use Python 3.11, Node.js 24, and Ollama. The first backend startup needs access to download the `all-MiniLM-L6-v2` embedding model if it is not cached. Keep the prototype on localhost because it has no user authentication.
+
+1. Start Ollama and download the generation model.
+
+   ```sh
+   ollama pull qwen3:8b
+   ```
+
+2. From `backend/`, install Python dependencies, create a fresh SQLite database, and start FastAPI.
+
+   ```sh
+   python -m venv .venv
+   # Windows PowerShell: .venv\Scripts\Activate.ps1
+   # macOS/Linux: source .venv/bin/activate
+   python -m pip install -r requirements.txt
+   python -m app.database.init_db
+   python -m uvicorn main:app --reload --host 127.0.0.1 --port 8000
+   ```
+
+3. From `frontend/`, start Vite and open `http://localhost:5173`.
+
+   ```sh
+   npm ci
+   npm run dev -- --port 5173
+   ```
+
+Create a subject, upload a document you have permission to use, and ask a question in a chat. Local uploads and the SQLite database are generated on your machine.
 
 [Portfolio](https://mattoussii.github.io/#projects)
