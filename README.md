@@ -2,9 +2,9 @@
 
 <img src="docs/brand.webp" alt="EduGuide logo" width="230">
 
-EduGuide is a study assistant prototype with conversations organized by subject and an integrated document library. The interface shows chat, document upload, and in-app previews. The source retrieves relevant course-document chunks with sentence-transformer embeddings and uses Ollama to generate answers.
+EduGuide is a study assistant that runs locally with conversations organized by subject and an integrated document library. The interface shows chat, document upload, and in-app previews. The source retrieves relevant course-document chunks with sentence-transformer embeddings and uses Ollama to generate answers.
 
-## Prototype screens
+## Application screenshots
 
 Select an image to open the full screenshot.
 
@@ -24,7 +24,7 @@ The design uses React and Vite for the interface, FastAPI for the API, and SQLit
 
 ## Run locally
 
-Use Python 3.11, Node.js 24, and Ollama. The first backend startup needs access to download the `all-MiniLM-L6-v2` embedding model if it is not cached. Keep the prototype on localhost because it has no user authentication.
+Use Python 3.11, Node.js 24, and Ollama. The first backend startup needs access to download the `all-MiniLM-L6-v2` embedding model if it is not cached. Keep the app on localhost because it has no user authentication.
 
 1. Start Ollama and download the generation model.
 
