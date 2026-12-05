@@ -1,6 +1,6 @@
 # EduGuide
 
-<img src="docs/brand.webp" alt="EduGuide logo" width="230">
+<img src="docs/logo.png" alt="EduGuide logo" width="230">
 
 EduGuide is a study assistant that runs locally with conversations organized by subject and an integrated document library. The interface shows chat, document upload, and in-app previews. The source retrieves relevant course-document chunks with sentence-transformer embeddings and uses Ollama to generate answers.
 
