@@ -52,4 +52,4 @@ Use Python 3.11, Node.js 24, and Ollama. The first backend startup needs access 
 
 Create a subject, upload a document you have permission to use, and ask a question in a chat. Local uploads and the SQLite database are generated on your machine.
 
-[Portfolio](https://mattoussii.github.io/#projects)
+[Portfolio](https://aymen-mattoussi-portfolio.pages.dev/#projects)
